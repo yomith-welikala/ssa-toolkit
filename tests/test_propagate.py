@@ -7,6 +7,7 @@ def test_chunk_bounds():
     a = chunk_bounds(23, 5)
     b = chunk_bounds(12, 4)
     a_sum = 0
+    b_sum = 0
     for start, size in a:
         assert size >= 1
         a_sum += size
