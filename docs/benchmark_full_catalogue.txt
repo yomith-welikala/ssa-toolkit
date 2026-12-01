@@ -1,0 +1,15 @@
+- The data came from Space-Track, two pulls(27 and 29 Nov), it has been filtered to decay date null and epoch within 10 days
+- data/ isnt committed so the numbers can't be reproduced without your own download
+- The machine is WSL2 on my laptop, 8 cores, 15GB RAM available to WSL, Python 3.14.4, sgp4 2.27 
+The numbers below are from a single run of the script
+
+
+objects loaded: 32629
+objects failed to load: 0
+number of steps: 10080
+step size in seconds: 60
+chunk size in steps: 360
+start date: (2026, 12, 1, 0, 0, 0)
+elapsed seconds: 135.1
+peak memory in mb: 1284.9
+non zero entries: 119484
