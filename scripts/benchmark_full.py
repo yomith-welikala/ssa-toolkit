@@ -12,10 +12,10 @@ START = (2026, 12, 1, 0, 0, 0)
 
 
 def main():
-    sats, _ids, failures = load_catalogue(DATA_PATH)
+    sats, ids, failures = load_catalogue(DATA_PATH)
     arr = SatrecArray(sats)
     jd0, fr0 = calendar_to_jd(*START)
-    count, elapsed, peak_mb = propagate_chunked(
+    count, elapsed, peak_mb, first_errors = propagate_chunked(
         arr, jd0, fr0, N_STEPS, STEP_S, CHUNK_STEPS
     )
     print(f"objects loaded: {len(sats)}")
@@ -27,6 +27,13 @@ def main():
     print(f"elapsed seconds: {elapsed:.1f}")
     print(f"peak memory in mb: {peak_mb:.1f}")
     print(f"non zero entries: {count}")
+    print(f"number of objects failed during propagation: {len(first_errors)}")
+    print(f"load failures: {failures}")
+
+    with open("docs/failed_objects.csv","w") as out:
+        out.writelines("NORAD ID,first failing step,code\n")
+        for row, (step,code) in first_errors.items():
+            out.writelines(f"{ids[row]},{step},{code}\n")
 
 
 if __name__ == "__main__":
