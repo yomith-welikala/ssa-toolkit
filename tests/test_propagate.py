@@ -1,6 +1,22 @@
 import numpy as np
 
-from ssa_toolkit.propagate import chunk_bounds, chunk_grid
+from ssa_toolkit.propagate import chunk_bounds, chunk_grid, record_failures
+
+
+def test_record_failures():
+    e1 = np.array([[0,0,0,0],
+                  [0,0,0,0],
+                  [1,0,3,4]])
+    e2 = np.array([[0,0,5,6],
+                   [0,0,0,0],
+                   [6,9,2,0]])
+
+    expected = {0:(6,5),
+             2:(0,1),}
+    found = {}
+    record_failures(e1,0,found)
+    record_failures(e2,4,found)
+    assert found == expected
 
 
 def test_chunk_bounds():
@@ -29,3 +45,6 @@ def test_chunk_grid():
     joined_pieces = np.concatenate(pieces)
     _jd, whole_frs = chunk_grid(2459731.5, 0.25, 0, 23, 60)
     assert np.array_equal(whole_frs, joined_pieces)
+
+
+

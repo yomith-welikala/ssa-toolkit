@@ -30,3 +30,21 @@ def propagate_chunked(arr, jd0, fr0, n_steps, step_s, chunk_steps):
     peak_mb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
 
     return (count, elapsed, peak_mb)
+
+
+def record_failures(e, start, found):
+    bad = e != 0
+    failing = np.any(bad, axis=1)
+    first = np.argmax(bad, axis=1)
+    idx = np.nonzero(failing)[0]
+    steps = first[idx]
+    codes = e[idx, steps]
+    for i, step, code in zip(idx, steps, codes):
+        if i not in found:
+            found[int(i)] = (int(step + start), int(code))
+
+
+
+
+
+
